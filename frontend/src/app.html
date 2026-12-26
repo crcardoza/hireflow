@@ -1,0 +1,218 @@
+<header>
+  <div class="wrap top">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" rx="11" fill="#443887"/>
+        <path d="M10 8v20m16-20v20M10 20q8 0 8-4t8-4" fill="none" stroke="#fff" stroke-width="4"/>
+        <circle cx="26" cy="9" r="4.3" fill="#ffab6a"/>
+      </svg>HireFlow
+    </div>
+    <div class="personas">
+      <button [class.active]="!recruiter()" [attr.aria-pressed]="!recruiter()" [disabled]="busy()||!state()" (click)="switchRole('CANDIDATE')">{{t('Candidate','Candidato')}}</button>
+      <button [class.active]="recruiter()" [attr.aria-pressed]="recruiter()" [disabled]="busy()||!state()" (click)="switchRole('RECRUITER')">{{t('Recruiter','Reclutador')}}</button>
+    </div>
+    <button class="lang" (click)="toggle()">
+      <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg>
+      {{t('Español','English')}}
+    </button>
+  </div>
+</header>
+<main class="wrap">
+  @if(state(); as ws) {
+    <section class="hero">
+      <div class="lead">
+        <div class="eyebrow"><i></i>{{t('Demo workspace · 30 min','Espacio de prueba · 30 min')}}</div>
+        <h1>{{recruiter()?t('Hiring overview','Panel de selección'):t('Find your next role','Encuentra tu próximo empleo')}}<span>.</span></h1>
+        @if(recruiter()) {
+          <p>{{t('Publish a role, review applicants and schedule interviews.','Publica vacantes, evalúa postulaciones y programa entrevistas.')}}</p>
+        } @else {
+          <p>{{t('Explore opportunities in North Carolina as Alex Rivera.','Explora oportunidades en Carolina del Norte como Alex Rivera.')}}</p>
+        }
+      </div>
+      <svg class="art" aria-hidden="true" viewBox="0 0 390 208" fill="none">
+        <circle cx="247" cy="119" r="112" fill="#e2ddfc"/>
+        <path d="M9 201c40-125 115-18 78 4M24 234C95 42 152 141 124 169S50 63 212 94" stroke="#8476ce" stroke-width="2" stroke-dasharray="5 6"/>
+        <g transform="rotate(10 276 124)"><rect x="211" y="56" width="126" height="168" rx="11" fill="#6a5bb5"/><path d="M246 81h69M246 98h69" stroke="#a79ee1" stroke-width="6"/></g>
+        <g transform="rotate(-10 203 126)">
+          <rect x="144" y="43" width="142" height="182" rx="10" fill="#fff" stroke="#392c64" stroke-width="3"/>
+          <rect x="163" y="63" width="43" height="43" rx="9" fill="#dcd6fa"/>
+          <circle cx="184" cy="79" r="8" fill="#5e50a8"/><path d="M170 101a14 12 0 1 1 28 0" fill="#5e50a8"/>
+          <path d="M220 77h42m-42 14h28m-82 37h96m-96 19h96m-96 19h60" stroke="#ada3df" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <circle cx="280" cy="145" r="48" fill="#ffa76b" stroke="#392c64" stroke-width="3"/>
+        <path d="m260 144 14 15 28-31" stroke="#392c64" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M107 30q1 23 22 24-21 1-22 24-1-23-22-24 21-1 22-24M354 72q0 16 15 16-15 1-15 16 0-15-15-16 15 0 15-16" fill="#ffa76b" stroke="#392c64" stroke-width="2"/>
+      </svg>
+    </section>
+
+    @if(recruiter()) {
+      <section class="metrics">
+        <div>{{t('Active jobs','Vacantes activas')}}<strong>{{openCount()}}</strong></div>
+        <div>{{t('Applications','Postulaciones')}}<strong>{{ws.applications.length}}</strong></div>
+        <div>{{t('Interviews','Entrevistas')}}<strong>{{total('INTERVIEW')}}</strong></div>
+        <div>{{t('Hires','Contrataciones')}}<strong>{{total('HIRED')}}</strong></div>
+      </section>
+    }
+    <nav>
+      <button [attr.aria-pressed]="!tracking" (click)="tab(false)">
+        {{recruiter()?t('Manage jobs','Vacantes'):t('Open roles','Vacantes abiertas')}}
+      </button>
+      <button [attr.aria-pressed]="tracking" (click)="tab(true)">
+        {{recruiter()?t('Pipeline','Selección'):t('My applications','Mis postulaciones')}}
+      </button>
+    </nav>
+
+    <div class="toolbar">
+      <label class="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="search" [(ngModel)]="query" [attr.aria-label]="t('Search','Buscar')"
+        [placeholder]="tracking?t('Search by role, name or city','Buscar por puesto, nombre o ciudad'):t('Search by role or city','Buscar por puesto o ciudad')">
+      </label>
+      @if(tracking) {
+        <select [(ngModel)]="stage" [attr.aria-label]="t('Stage','Etapa')">
+          <option value="">{{t('All stages','Todas las etapas')}}</option>
+          @for(item of stages;track item) {<option [value]="item">{{label(item)}}</option>}
+        </select>
+      } @else {
+        <select [(ngModel)]="mode" [attr.aria-label]="t('Work arrangement','Modalidad')">
+          <option value="">{{t('All work modes','Todas las modalidades')}}</option>
+          @for(item of modes;track item) {<option [value]="item">{{label(item)}}</option>}
+        </select>
+      }
+      @if(recruiter()) {
+        <button class="primary" [disabled]="busy()" (click)="show({kind:'publish'})">
+          <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M2 10h16"/></svg>
+          {{t('New job','Nueva vacante')}}
+        </button>
+      }
+    </div>
+
+    @if(!tracking) {
+      <section class="cards">
+        @for(j of jobs();track j.id) {
+          <article>
+            <div class="row">
+              <div class="icon" [attr.data-icon]="j.sampleKey">
+                <svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true">
+                  @switch(j.sampleKey) {
+                    @case('platform'){<path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>}
+                    @case('java'){<path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/>}
+                    @case('data'){<path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/>}
+                    @case('design'){<path d="M3 21 6 9l8-3 4 4-3 8zM3 21l6-6M14 6l3-3 4 4-3 3"/><circle cx="11" cy="13" r="2"/>}
+                    @default{<rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V3h8v4M2 12h20M12 12v3"/>}
+                  }
+                </svg>
+              </div>
+              <div class="title">
+                <h2>{{display(j).title}}</h2>
+                <small>{{j.city}} · {{label(j.mode)}}</small>
+              </div>
+              @if(!j.open) {<span class="tag">{{t('Closed','Cerrada')}}</span>}
+            </div>
+            <p>{{display(j).description}}</p>
+            <div class="bottom">
+              <div><b>{{money(j.salary)}}</b><small> USD / {{t('year','año')}}</small></div>
+              @if(recruiter()) {
+                <small>{{count(j.id)}} {{t('applications','postulaciones')}}</small>
+                <button class="secondary" [disabled]="busy()" (click)="availability(j)">{{j.open?t('Close job','Cerrar vacante'):t('Reopen','Reabrir')}}</button>
+              } @else if(count(j.id)) {
+                <button class="secondary" (click)="tab(true)">{{t('Track status','Ver estado')}}</button>
+              } @else {
+                <button class="primary" [disabled]="busy()" (click)="show({kind:'apply',job:j})">{{t('Apply','Postularme')}}<span aria-hidden="true"> →</span></button>
+              }
+            </div>
+          </article>
+        } @empty {
+          <div class="empty">{{t('No jobs match your filters.','No hay vacantes para estos filtros.')}}</div>
+        }
+      </section>
+    } @else {
+      <section class="list">
+        @for(a of applications();track a.id) {
+          <article>
+            <div class="row">
+              <div class="title">
+                <h2>{{recruiter()?a.applicant:display(job(a.job)).title}}</h2>
+                <small>{{recruiter()?display(job(a.job)).title:a.applicant}} · {{job(a.job).city}}</small>
+              </div>
+              <span class="tag" [attr.data-stage]="a.stage">{{label(a.stage)}}</span>
+            </div>
+            @if(a.interviewAt) {<p>{{t('Interview','Entrevista')}} · {{date(a.interviewAt)}}</p>}
+            @if(attachment(a);as file) {
+              <button class="link" (click)="download(file)">{{t('Local résumé','CV local')}} · {{file.name}}</button>
+            }
+            @if(recruiter() && a.stage!=='REJECTED' && a.stage!=='HIRED') {
+              <div class="actions">
+                @switch(a.stage) {
+                  @case('APPLIED') {<button class="primary" [disabled]="busy()" (click)="decide(a,'SHORTLISTED')">{{t('Shortlist','Preseleccionar')}}</button>}
+                  @case('SHORTLISTED') {<button class="primary" [disabled]="busy()" (click)="show({kind:'interview',application:a})">{{t('Schedule interview','Programar entrevista')}}</button>}
+                  @case('INTERVIEW') {<button class="primary" [disabled]="busy()" (click)="decide(a,'HIRED')">{{t('Hire','Contratar')}}</button>}
+                }
+                <button class="secondary" [disabled]="busy()" (click)="decide(a,'REJECTED')">{{t('Reject','Descartar')}}</button>
+              </div>
+            }
+          </article>
+        } @empty {
+          <div class="empty">
+            {{ws.applications.length?t('No applications match your filters.','No hay postulaciones para estos filtros.'):t('Apply to a role to track your progress here.','Postúlate a una vacante para seguir tu progreso aquí.')}}
+          </div>
+        }
+      </section>
+    }
+  } @else if(busy()) {<p role="status">{{t('Loading…','Cargando…')}}</p>}
+  @if(error();as message) {
+    @if(!panel()) {<p role="alert">{{t(message[0],message[1])}} <button class="link" (click)="reload()">{{t('Reload','Recargar')}}</button></p>}
+  }
+  <footer>
+    <small>{{t('Fictional data · No emails are sent','Datos ficticios · Sin envío de correos')}}</small>
+    <a href="https://carlosrcardoza.uk/#labs">← {{t('Portfolio','Portafolio')}}</a>
+  </footer>
+</main>
+
+<dialog #editor aria-labelledby="modal-title" (cancel)="$event.preventDefault();close()">
+  @if(panel();as view) {
+    <div class="dialog-header">
+      <button class="link" (click)="toggle()">{{t('Español','English')}}</button>
+      <button class="secondary" [disabled]="busy()" (click)="close()">{{t('Cancel','Cancelar')}}</button>
+    </div>
+    @switch(view.kind) {
+      @case('publish') {
+        <h2 id="modal-title">{{t('New job','Nueva vacante')}}</h2>
+        <form (ngSubmit)="publish()" #publishForm="ngForm">
+          <label>{{t('Job title','Puesto')}}<input id="title" name="title" [(ngModel)]="draft.title" maxlength="90" required></label>
+          <label>{{t('City','Ciudad')}}<input id="city" name="city" [(ngModel)]="draft.city" maxlength="60" required></label>
+          <label>{{t('Work mode','Modalidad')}}
+            <select name="mode" [(ngModel)]="draft.mode">
+              @for(m of modes;track m) {<option [value]="m">{{label(m)}}</option>}
+            </select>
+          </label>
+          <label>{{t('Annual salary in USD','Salario anual en USD')}}<input name="salary" type="number" min="1000" max="1000000" step="1" [(ngModel)]="draft.salary" required></label>
+          <label>{{t('Description','Descripción')}}<textarea id="description" name="description" rows="3" [(ngModel)]="draft.description" maxlength="1600" required></textarea></label>
+          <small>{{t('Use fictional data only.','Usa solo datos ficticios.')}}</small>
+          <button class="primary" [disabled]="busy()||publishForm.invalid">{{t('Publish','Publicar')}}</button>
+        </form>
+      }
+      @case('apply') {
+        <h2 id="modal-title">{{display(view.job).title}}</h2>
+        <p>{{t('Apply as Alex Rivera','Postularme como Alex Rivera')}}</p>
+        <label for="resume" class="picker">{{t('Sample résumé · PDF up to 2 MB (optional)','CV de prueba · PDF de hasta 2 MB (opcional)')}}
+          <input #picker id="resume" type="file" accept="application/pdf,.pdf" (change)="choose(picker.files?.[0])">
+          <b>{{resume()?.name||t('Choose file','Elegir archivo')}}</b>
+        </label>
+        @if(invalid()) {<p role="alert">{{t('Choose a PDF up to 2 MB.','Elige un PDF de hasta 2 MB.')}}</p>}
+        <p>{{t('Use a sample without personal data. Your file stays in this tab and disappears on reload.','Usa un ejemplo sin datos personales. El archivo permanece en esta pestaña y desaparece al recargar.')}}</p>
+        <button class="primary" [disabled]="busy()||invalid()||validating()" (click)="apply(view.job)">{{t('Submit application','Enviar postulación')}}</button>
+      }
+      @case('interview') {
+        <h2 id="modal-title">{{t('Schedule interview','Programar entrevista')}}</h2>
+        <p>{{view.application.applicant}} · {{display(job(view.application.job)).title}}</p>
+        <label>{{t('Future date and time in your time zone','Fecha y hora futuras en tu zona horaria')}}
+          <input id="when" type="datetime-local" [(ngModel)]="when" required>
+        </label>
+        <button class="primary" [disabled]="busy()||!when" (click)="decide(view.application,'INTERVIEW')">{{t('Confirm interview','Confirmar entrevista')}}</button>
+      }
+    }
+    @if(error();as message) {<p role="alert">{{t(message[0],message[1])}}</p>}
+  }
+</dialog>
+

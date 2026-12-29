@@ -1,5 +1,7 @@
 # HireFlow
 
+Filter job openings by work arrangement and schedule interviews with the localized PrimeNG calendar. Times use your browser’s time zone.
+
 [Try HireFlow · Probar HireFlow](https://carlosrcardoza.uk/labs/hireflow/) · [Portfolio](https://carlosrcardoza.uk/#projects)
 
 A bilingual recruiting sandbox built with Angular 21, TypeScript, Java 21, Spring Boot 4 and SQL. Walk through the same hiring decision from both sides, with a separate workspace for each browser session.

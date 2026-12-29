@@ -69,15 +69,9 @@
         [placeholder]="tracking?t('Search by role, name or city','Buscar por puesto, nombre o ciudad'):t('Search by role or city','Buscar por puesto o ciudad')">
       </label>
       @if(tracking) {
-        <select [(ngModel)]="stage" [attr.aria-label]="t('Stage','Etapa')">
-          <option value="">{{t('All stages','Todas las etapas')}}</option>
-          @for(item of stages;track item) {<option [value]="item">{{label(item)}}</option>}
-        </select>
+        <p-select  [(ngModel)]="stage" [options]="stageOptions" optionLabel="label" optionValue="value" [ariaLabel]="t('Stage','Etapa')"/>
       } @else {
-        <select [(ngModel)]="mode" [attr.aria-label]="t('Work arrangement','Modalidad')">
-          <option value="">{{t('All work modes','Todas las modalidades')}}</option>
-          @for(item of modes;track item) {<option [value]="item">{{label(item)}}</option>}
-        </select>
+        <p-select  [(ngModel)]="mode" [options]="modeOptions" optionLabel="label" optionValue="value" [ariaLabel]="t('Work arrangement','Modalidad')"/>
       }
       @if(recruiter()) {
         <button class="primary" [disabled]="busy()" (click)="show({kind:'publish'})">
@@ -182,9 +176,7 @@
           <label>{{t('Job title','Puesto')}}<input id="title" name="title" [(ngModel)]="draft.title" maxlength="90" required></label>
           <label>{{t('City','Ciudad')}}<input id="city" name="city" [(ngModel)]="draft.city" maxlength="60" required></label>
           <label>{{t('Work mode','Modalidad')}}
-            <select name="mode" [(ngModel)]="draft.mode">
-              @for(m of modes;track m) {<option [value]="m">{{label(m)}}</option>}
-            </select>
+            <p-select name="mode" [(ngModel)]="draft.mode" [options]="workModes" optionLabel="label" optionValue="value" [ariaLabel]="t('Work arrangement','Modalidad')"/>
           </label>
           <label>{{t('Annual salary in USD','Salario anual en USD')}}<input name="salary" type="number" min="1000" max="1000000" step="1" [(ngModel)]="draft.salary" required></label>
           <label>{{t('Description','Descripción')}}<textarea id="description" name="description" rows="3" [(ngModel)]="draft.description" maxlength="1600" required></textarea></label>
@@ -207,7 +199,7 @@
         <h2 id="modal-title">{{t('Schedule interview','Programar entrevista')}}</h2>
         <p>{{view.application.applicant}} · {{display(job(view.application.job)).title}}</p>
         <label>{{t('Future date and time in your time zone','Fecha y hora futuras en tu zona horaria')}}
-          <input id="when" type="datetime-local" [(ngModel)]="when" required>
+          <p-datepicker inputId="when" [(ngModel)]="when" dateFormat="yy-mm-dd" [showTime]="true" hourFormat="24" [showIcon]="true" [required]="true" [placeholder]="t('YYYY-MM-DD HH:mm','AAAA-MM-DD HH:mm')"/>
         </label>
         <button class="primary" [disabled]="busy()||!when" (click)="decide(view.application,'INTERVIEW')">{{t('Confirm interview','Confirmar entrevista')}}</button>
       }

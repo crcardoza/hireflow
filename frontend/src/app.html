@@ -199,7 +199,9 @@
         <h2 id="modal-title">{{t('Schedule interview','Programar entrevista')}}</h2>
         <p>{{view.application.applicant}} · {{display(job(view.application.job)).title}}</p>
         <label>{{t('Future date and time in your time zone','Fecha y hora futuras en tu zona horaria')}}
-          <p-datepicker inputId="when" [(ngModel)]="when" dateFormat="yy-mm-dd" [showTime]="true" hourFormat="24" [showIcon]="true" [required]="true" [placeholder]="t('YYYY-MM-DD HH:mm','AAAA-MM-DD HH:mm')"/>
+          @defer (on immediate) {
+              <p-datepicker inputId="when" [(ngModel)]="when" dateFormat="yy-mm-dd" [showTime]="true" hourFormat="24" [showIcon]="true" [required]="true" [placeholder]="t('YYYY-MM-DD HH:mm','AAAA-MM-DD HH:mm')"/>
+            } @placeholder {<span class="field-placeholder" aria-hidden="true"></span>}
         </label>
         <button class="primary" [disabled]="busy()||!when" (click)="decide(view.application,'INTERVIEW')">{{t('Confirm interview','Confirmar entrevista')}}</button>
       }

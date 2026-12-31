@@ -1,12 +1,12 @@
 import {providePrimeNG} from 'primeng/config';
-import Aura from '@primeuix/themes/aura';
+import { Aura } from './aura';
 import {definePreset} from '@primeuix/themes';
 const controls=providePrimeNG({theme:{
   preset:definePreset(Aura,{semantic:{primary:{50:'{violet.50}',100:'{violet.100}',200:'{violet.200}',300:'{violet.300}',400:'{violet.400}',500:'{violet.500}',600:'{violet.600}',700:'{violet.700}',800:'{violet.800}',900:'{violet.900}',950:'{violet.950}'}}}),options:{darkModeSelector:false}}});
-import {DatePickerModule} from 'primeng/datepicker';
+import {DatePicker} from 'primeng/datepicker';
 import {PrimeNG} from 'primeng/config';
 import {inject, effect as localeEffect} from '@angular/core';
-import {SelectModule} from 'primeng/select';
+import {Select} from 'primeng/select';
 import {Component, ElementRef, HostListener, computed, effect, signal, viewChild} from '@angular/core';
 import {bootstrapApplication} from '@angular/platform-browser';
 import {FormsModule} from '@angular/forms';
@@ -15,7 +15,7 @@ import {Application, Job, Mode, Panel, Role, Stage, Text, Workspace, blankDraft,
 
 @Component({
   selector:'hire-root',
-  imports:[DatePickerModule,SelectModule,FormsModule],
+  imports:[DatePicker,Select,FormsModule],
   templateUrl:'./app.html'
 })
 class HireFlow {

@@ -1,3 +1,10 @@
+<div class="portfolio-bar">
+  <a class="return-home" href="https://carlosrcardoza.uk/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+    <span lang="en">Back to portfolio</span><span lang="es">Volver al portafolio</span>
+  </a>
+  <button class="lang" (click)="toggle()">            {{t('Español','English')}}</button>
+</div>
 <header>
   <div class="wrap top">
     <div class="brand">
@@ -11,10 +18,7 @@
       <button [class.active]="!recruiter()" [attr.aria-pressed]="!recruiter()" [disabled]="busy()||!state()" (click)="switchRole('CANDIDATE')">{{t('Candidate','Candidato')}}</button>
       <button [class.active]="recruiter()" [attr.aria-pressed]="recruiter()" [disabled]="busy()||!state()" (click)="switchRole('RECRUITER')">{{t('Recruiter','Reclutador')}}</button>
     </div>
-    <button class="lang" (click)="toggle()">
-      <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg>
-      {{t('Español','English')}}
-    </button>
+
   </div>
 </header>
 <main class="wrap">
@@ -159,7 +163,7 @@
   }
   <footer>
     <small>{{t('Fictional data · No emails are sent','Datos ficticios · Sin envío de correos')}}</small>
-    <a href="https://carlosrcardoza.uk/#labs">← {{t('Portfolio','Portafolio')}}</a>
+
   </footer>
 </main>
 
